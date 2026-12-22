@@ -1,4 +1,5 @@
 import { SearchFilter } from "./components/SearchFilter";
+import { ShowCard } from "./components/ShowCard"
 
 export default function App() {
   return (
@@ -22,6 +23,24 @@ export default function App() {
           </button>
         </header>
         <SearchFilter />
+        <div className="mt-6 grid gap-3">
+          <ShowCard
+            title="Demon Slayer"
+            type="TV Series"
+            year={2019}
+            genre="Action"
+            status="Watching"
+            percentage={58}
+            seasonsText="2 Seasons • 19 Episodes"
+          />
+          <ShowCard
+            title="Interstellar"
+            type="Movie"
+            year={2014}
+            genre="Sci-Fi"
+            status="Completed"
+          />
+        </div>
       </main>
     </div>
   );
