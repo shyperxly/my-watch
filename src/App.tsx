@@ -1,3 +1,5 @@
+import { SearchFilter } from "./components/SearchFilter";
+
 export default function App() {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
@@ -19,6 +21,7 @@ export default function App() {
             + Add New
           </button>
         </header>
+        <SearchFilter />
       </main>
     </div>
   );
