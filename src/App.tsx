@@ -96,8 +96,8 @@ export default function App() {
   };
 
   return (
-    <div>
-      <main>
+    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <main className="mx-auto max-w-3xl px-4 py-8">
         {currentView === "watchlist" && (
           <Watchlist
             seriesList={seriesList}
@@ -136,43 +136,43 @@ export default function App() {
 
         {currentView === "detail" && selectedSeries && (
           <ShowDetail
-          show={selectedSeries}
-          episodes={selectedEpisodes}
-          onBack={() => {
-            setSeletctedSeriesId(null);
-            setCurrentView("watchlist");
-          }}
-          onEditShow={() => {
-            setEditingSeries(selectedSeries);
-            setCurrentView("edit-show");
-          }}
-          onDeleteShow={handledDeleteShow}
-          onAddEpisode={() => {
-            setEditingEpisode(null);
-            setCurrentView("add-episode");
-          }}
-          onToggleWatched={handleToggleWatched}
-          onEditEpisode={(ep) => {
-            setEditingEpisode(ep);
-            setCurrentView("edit-episode")
-          }}
-          onDeleteEpisode={handleDeleteEpisode}
+            show={selectedSeries}
+            episodes={selectedEpisodes}
+            onBack={() => {
+              setSeletctedSeriesId(null);
+              setCurrentView("watchlist");
+            }}
+            onEditShow={() => {
+              setEditingSeries(selectedSeries);
+              setCurrentView("edit-show");
+            }}
+            onDeleteShow={handledDeleteShow}
+            onAddEpisode={() => {
+              setEditingEpisode(null);
+              setCurrentView("add-episode");
+            }}
+            onToggleWatched={handleToggleWatched}
+            onEditEpisode={(ep) => {
+              setEditingEpisode(ep);
+              setCurrentView("edit-episode")
+            }}
+            onDeleteEpisode={handleDeleteEpisode}
           />
         )}
 
-        {(currentView === "add-episode" || currentView === "edit-episode") && 
+        {(currentView === "add-episode" || currentView === "edit-episode") &&
           selectedSeriesId && (
             <EpisodeForm
-            seriesId={selectedSeriesId}
-            initialData={
-              currentView === "edit-episode" ?
-              editingEpisode : null
-            }
-            onSave={handleSaveEpisode}
-            onCancel={() => {
-              setEditingEpisode(null);
-              setCurrentView("detail");
-            }}
+              seriesId={selectedSeriesId}
+              initialData={
+                currentView === "edit-episode" ?
+                  editingEpisode : null
+              }
+              onSave={handleSaveEpisode}
+              onCancel={() => {
+                setEditingEpisode(null);
+                setCurrentView("detail");
+              }}
             />
           )}
       </main>
