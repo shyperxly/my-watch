@@ -97,7 +97,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <main className="mx-auto max-w-3xl px-4 py-8">
+      <main className="mx-auto max-w-6xl px-4 py-8">
         {currentView === "watchlist" && (
           <Watchlist
             seriesList={seriesList}
